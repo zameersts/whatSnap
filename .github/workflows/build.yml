@@ -78,21 +78,21 @@ jobs:
         name: whatSnap-windows-setup-${{ matrix.arch }}
         path: target/release/whatSnap_setup*.exe*
         if-no-files-found: error
-        retention-days: 1
+        retention-days: 7
     - name: Upload portable zip
       uses: actions/upload-artifact@v7
       with:
         name: whatSnap-windows-portable-${{ matrix.arch }}
         path: target/release/whatSnap*.zip*
         if-no-files-found: error
-        retention-days: 1
+        retention-days: 7
     - name: Link the installer in the run summary
       run: |
         echo "Installer (${{ matrix.arch }}): ${{ steps.upload-setup.outputs.artifact-url }}" >> $env:GITHUB_STEP_SUMMARY
 
   # One x64 package, built on Debian 13 so that it also runs on newer systems.
   build-linux:
-    if: github.repository_owner == 'aryanchoudharypro'
+    if: github.repository_owner == 'aryanchoudharypro' || github.repository_owner == 'zameersts'
     runs-on: ubuntu-24.04
     # The oldest distribution the packages run on, because they need its glibc or a newer one.
     container: ubuntu:22.04
@@ -153,7 +153,7 @@ jobs:
           target/release/whatSnap*.tar.gz*
           target/release/whatSnap*.AppImage*
         if-no-files-found: error
-        retention-days: 1
+        retention-days: 7
 
   smoke-linux:
     needs: [build-linux]
